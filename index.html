@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>TeamTasks</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:960px;margin:auto;padding:16px;background:#f5f6f8;color:#1d2330}
+input,button{font:inherit;padding:8px;margin:2px;border:1px solid #bbc;border-radius:6px}
+#board{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:16px}
+section{background:#e8eaef;border-radius:8px;padding:10px}
+article{background:#fff;border-radius:6px;padding:10px;margin-bottom:8px;overflow-wrap:anywhere}
+#msg{color:#b00020}
+</style></head><body>
+<h1>TeamTasks</h1>
+<form id="form"><input id="title" placeholder="Task title" maxlength="120" required>
+<input id="assignee" placeholder="Assignee" maxlength="40"><button>Add task</button></form>
+<p id="msg" role="alert"></p><div id="board"></div>
+<script>
+const names={todo:"To do",doing:"In progress",done:"Done"}, order=Object.keys(names);
+const $=id=>document.getElementById(id);
+function el(tag,text){const e=document.createElement(tag);e.textContent=text||"";return e}
+async function api(url,method="GET",body){
+  const r=await fetch(url,{method,headers:{"Content-Type":"application/json"},body:body&&JSON.stringify(body)});
+  if(!r.ok) throw new Error((await r.json().catch(()=>({}))).error||"Request failed");
+  return r.status===204?null:r.json();
+}
+async function run(action){
+  try{$("msg").textContent="";if(action)await action();render(await api("/api/tasks"))}
+  catch(e){$("msg").textContent=e.message}
+}
+function button(card,label,fn){const b=el("button",label);b.onclick=()=>run(fn);card.append(b)}
+function render(tasks){
+  $("board").replaceChildren(...order.map((s,i)=>{
+    const col=el("section"), list=tasks.filter(t=>t.status===s);
+    col.append(el("h2",`${names[s]} (${list.length})`));
+    for(const t of list){
+      const card=el("article"), url="/api/tasks/"+t.id;
+      card.append(el("strong",t.title),el("p",t.assignee||"Unassigned"));
+      if(i>0) button(card,"←",()=>api(url,"PATCH",{status:order[i-1]}));
+      if(i<2) button(card,"→",()=>api(url,"PATCH",{status:order[i+1]}));
+      button(card,"Delete",()=>api(url,"DELETE"));
+      col.append(card);
+    }
+    return col;
+  }));
+}
+$("form").onsubmit=e=>{e.preventDefault();run(async()=>{
+  await api("/api/tasks","POST",{title:$("title").value,assignee:$("assignee").value});e.target.reset()})};
+run();
+</script></body></html>
