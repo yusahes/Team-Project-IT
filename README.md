@@ -1,9 +1,10 @@
 
 Daria Dolzhenko 79825
+Andrii Kryvonosiuk 79756
 
 A shared task board: add tasks, assign them, move them between To do / In progress / Done.
 
-**Live application:** http://localhost:5000/  
+**Live application:** https://yusahe.pythonanywhere.com/
 
 
 ## Architecture
@@ -47,6 +48,5 @@ No user accounts: anyone with the URL can edit the board.
 
 ## Team contributions
 | Member | Contribution | Pull Requests |
-|---|---|---|
-| TODO | TODO | TODO |
-| TODO | TODO | TODO |
+| Daria Dolzhenko | Repository setup, deployment on PythonAnywhere, screenshots | no PR (direct commits) |
+| Andrii Kryvonosiuk | Moved API tests into tests/ folder and ran them | #1 |
