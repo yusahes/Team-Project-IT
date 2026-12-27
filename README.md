@@ -1,4 +1,5 @@
-# TeamTasks
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/90616c60-9420-4d99-a266-b394bc50ee46" /># TeamTasks
+Daria Dolzhenko 79825
 A shared task board: add tasks, assign them, move them between To do / In progress / Done.
 
 **Live application:** http://localhost:5000/  
@@ -36,7 +37,8 @@ Table `tasks`: `id`, `title` (max 120), `assignee` (max 40), `status` (todo, doi
 5. Reload and open the URL.
 
 ## Screenshots
-TODO: add images from `docs/screenshots/`.
+<img width="1246" height="571" alt="image" src="https://github.com/user-attachments/assets/abdf3073-38ef-4bb0-bacb-9b1cc58dbbae" />
+
 
 ## Known limitations
 No user accounts: anyone with the URL can edit the board.
