@@ -1,8 +1,8 @@
 # TeamTasks
 A shared task board: add tasks, assign them, move them between To do / In progress / Done.
 
-**Live application:** TODO add URL  
-**Repository:** TODO add URL
+**Live application:** http://localhost:5000/  
+
 
 ## Architecture
 Browser (HTML + JavaScript) → REST API (Python, Flask) → SQLite file
