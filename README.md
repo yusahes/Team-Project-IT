@@ -1,11 +1,12 @@
 
-Daria Dolzhenko 79825
-Andrii Kryvonosiuk 79756
+# TeamTasks
 
-A shared task board: add tasks, assign them, move them between To do / In progress / Done.
+- Daria Dolzhenko, 79825
+- Andrii Kryvonosiuk, 79756
 
 **Live application:** https://yusahe.pythonanywhere.com/
 
+**Repository:** https://github.com/yusahes/Team-Project-IT
 
 ## Architecture
 Browser (HTML + JavaScript) → REST API (Python, Flask) → SQLite file
